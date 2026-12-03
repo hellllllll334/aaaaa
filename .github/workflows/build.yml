@@ -15,6 +15,11 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Unpack src.zip
+        run: |
+          if [ -f src.zip ]; then rm -rf src && unzip -o -q src.zip; fi
+          find src -name '*.java'
+
       - name: Prepare template
         run: |
           git clone https://github.com/MeteorDevelopment/meteor-addon-template template
